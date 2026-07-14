@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --color-saffron: #E07A1F;
+  --color-saffron-dark: #C45F0C;
+  --color-gold: #C9A227;
+  --color-gold-light: #F0D78C;
+  --color-maroon: #6B1D2A;
+  --color-maroon-dark: #4A1220;
+  --color-cream: #FBF7F0;
+  --color-cream-dark: #F0E8DC;
+  --color-charcoal: #1A1614;
+  --color-muted: #6B6560;
+  --color-veg: #1B7A3D;
+  --color-nonveg: #9B2335;
+  --color-border: #E8DFD4;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-cream);
+    color: var(--color-charcoal);
+  }
+
+  ::selection {
+    background-color: var(--color-saffron);
+    color: white;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .text-gradient-indian {
+    background: linear-gradient(135deg, var(--color-gold-light), var(--color-gold), var(--color-saffron));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-indian-pattern {
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(201, 162, 39, 0.15), transparent 45%),
+      radial-gradient(circle at 85% 75%, rgba(224, 122, 31, 0.12), transparent 40%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C9A227' stroke-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='8'/%3E%3Ccircle cx='30' cy='30' r='16'/%3E%3Cpath d='M30 6v6M30 48v6M6 30h6M48 30h6'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .ornament-line {
+    background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+    height: 1px;
+  }
+
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
